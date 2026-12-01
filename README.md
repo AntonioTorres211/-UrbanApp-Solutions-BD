@@ -21,3 +21,5 @@ $env:ADMIN_PASSWORD = '<defina-uma-senha-forte>'
 ```
 
 O cadastro público cria somente contas `USER`. O administrador pode consultar solicitações abertas, fechá-las ou excluí-las.
+
+Ao reiniciar a aplicação, `ADMIN_EMAIL` e `ADMIN_PASSWORD` também redefinem a senha do administrador já existente com o mesmo e-mail. Use uma senha forte e não compartilhe nem confirme senhas reais neste chat.

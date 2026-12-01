@@ -1,145 +1,402 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Painel administrativo | UrbanApp Solutions</title>
   <meta name="description" content="Gerencie as solicitações de serviços urbanos.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" th:href="@{/css/style.css}">
   <link rel="stylesheet" th:href="@{/css/styleAdmin.css}">
 </head>
+
 <body>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-  <header class="site-header" id="topo">
-    <div class="wrap header-in">
-      <a class="brand" th:href="@{/}" aria-label="UrbanApp Solutions, início">
-        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 2c-5.5 0-10 4.3-10 9.7C6 19 16 30 16 30s10-11 10-18.3C26 6.3 21.5 2 16 2z" fill="#0c6e7a"/>
-          <circle cx="16" cy="12" r="4.2" fill="#f5b82e"/>
-        </svg>
-        <span>UrbanApp<small>Solutions</small></span>
-      </a>
-      <nav class="form-nav" aria-label="Navegação">
-        <span class="request-user" th:text="|Olá, ${nomeUsuario}|">Olá, SuperUser</span>
-        <form class="logout-form" th:action="@{/api/auth/logout}" method="post">
-          <button class="link-btn" type="submit">Sair</button>
-        </form>
-      </nav>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- CABEÇALHO -->
+<header class="site-header" id="topo">
+  <div class="wrap header-in">
+
+    <a class="brand" th:href="@{/}" aria-label="UrbanApp Solutions, início">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2c-5.5 0-10 4.3-10 9.7C6 19 16 30 16 30s10-11 10-18.3C26 6.3 21.5 2 16 2z" fill="#0c6e7a"/>
+        <circle cx="16" cy="12" r="4.2" fill="#f5b82e"/>
+      </svg>
+
+      <span>UrbanApp<small>Solutions</small></span>
+    </a>
+
+    <nav class="form-nav" aria-label="Navegação">
+      <span class="request-user" th:text="|Olá, ${nomeUsuario}|">
+        Olá, SuperUser
+      </span>
+
+      <form class="logout-form" th:action="@{/api/auth/logout}" method="post">
+        <button class="link-btn" type="submit">Sair</button>
+      </form>
+    </nav>
+
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- APRESENTAÇÃO -->
+  <section class="admin-hero">
+    <div class="wrap admin-hero-content">
+
+      <p class="panel-kicker">Área administrativa</p>
+
+      <h1>Painel de solicitações</h1>
+
+      <p>
+        Acompanhe solicitações abertas e fechadas e gerencie
+        o atendimento da cidade.
+      </p>
+
     </div>
-  </header>
+  </section>
 
-  <main id="conteudo">
-    <section class="admin-hero">
-      <div class="wrap admin-hero-content">
-        <p class="panel-kicker">Área administrativa</p>
-        <h1>Painel de solicitações</h1>
-        <p>Acompanhe solicitações abertas e fechadas e gerencie o atendimento da cidade.</p>
+  <!-- FILTROS -->
+  <section class="admin-filters">
+    <div class="wrap">
+
+      <div class="admin-filters-heading">
+        <h2>Filtrar solicitações</h2>
+        <p>Utilize os campos abaixo para localizar solicitações específicas.</p>
       </div>
-    </section>
 
-    <section class="admin-content">
-      <div class="wrap admin-columns">
-        <section class="admin-column" aria-labelledby="abertas-title">
-          <div class="admin-column-heading">
-            <h2 id="abertas-title">
-              <span class="status-icon status-icon-open" aria-hidden="true">
-                <svg viewBox="0 0 20 20"><path d="m5 10 3.2 3.2L15.5 6" /></svg>
-              </span>
-              Abertas
-            </h2>
-            <span class="admin-column-count" th:text="${#lists.size(solicitacoesAbertas)}">0</span>
-          </div>
+      <form th:action="@{/adm}" method="get" class="admin-filter-form">
 
-          <div class="admin-empty" th:if="${#lists.isEmpty(solicitacoesAbertas)}">
-            <h3>Nenhuma solicitação aberta</h3>
-            <p>Novos pedidos aparecerão aqui.</p>
-          </div>
+        <div class="filter-field">
 
-          <div class="admin-list" th:unless="${#lists.isEmpty(solicitacoesAbertas)}">
-            <article class="admin-card" th:each="solicitacao : ${solicitacoesAbertas}">
-              <div class="admin-card-heading">
-                <div>
-                  <span class="admin-protocol" th:text="|Solicitação #${solicitacao.id}|">Solicitação #1</span>
-                  <h2 th:text="${solicitacao.titulo}">Categoria da solicitação</h2>
-                </div>
-                <span class="status-badge status-open">Aberta</span>
-              </div>
 
-              <p class="admin-description" th:text="${solicitacao.descricao}">Descrição do problema.</p>
+<div class="filter-field">
+    <label for="tipo">Categoria</label>
+    <select id="tipo" name="tipo">
+        <option value="">Todas as categorias</option>
 
-              <div class="admin-details">
-                <p><strong>Bairro:</strong> <span th:text="${solicitacao.endereco}">Centro</span></p>
-                <p><strong>Prioridade:</strong> <span th:text="${solicitacao.prioridade}">3</span>/5</p>
-              </div>
+        <option value="Iluminação"
+                th:selected="${param.tipo != null and param.tipo[0] == 'Iluminação'}">
+            Iluminação
+        </option>
 
-              <div class="admin-actions">
-                <form th:action="@{/adm/solicitacoes/{id}/fechar(id=${solicitacao.id})}" method="post">
-                  <button class="btn btn-mar" type="submit">Fechar solicitação</button>
-                </form>
-                <form th:action="@{/adm/solicitacoes/{id}/excluir(id=${solicitacao.id})}" method="post"
-                      onsubmit="return confirm('Tem certeza de que deseja excluir esta solicitação?');">
-                  <button class="btn btn-delete" type="submit">Excluir</button>
-                </form>
-              </div>
-            </article>
-          </div>
-        </section>
+        <option value="Limpeza urbana"
+                th:selected="${param.tipo != null and param.tipo[0] == 'Limpeza urbana'}">
+            Limpeza urbana
+        </option>
 
-        <section class="admin-column" aria-labelledby="fechadas-title">
-          <div class="admin-column-heading">
-            <h2 id="fechadas-title">
-              <span class="status-icon status-icon-closed" aria-hidden="true">
-                <svg viewBox="0 0 20 20"><path d="m6 6 8 8m0-8-8 8" /></svg>
-              </span>
-              Fechadas
-            </h2>
-            <span class="admin-column-count" th:text="${#lists.size(solicitacoesFechadas)}">0</span>
-          </div>
+        <option value="Buraco na via"
+                th:selected="${param.tipo != null and param.tipo[0] == 'Buraco na via'}">
+            Buraco na via
+        </option>
 
-          <div class="admin-empty" th:if="${#lists.isEmpty(solicitacoesFechadas)}">
-            <h3>Nenhuma solicitação fechada</h3>
-            <p>Solicitações fechadas aparecerão aqui.</p>
-          </div>
+        <option value="Água e esgoto"
+                th:selected="${param.tipo != null and param.tipo[0] == 'Água e esgoto'}">
+            Água e esgoto
+        </option>
 
-          <div class="admin-list" th:unless="${#lists.isEmpty(solicitacoesFechadas)}">
-            <article class="admin-card" th:each="solicitacao : ${solicitacoesFechadas}">
-              <div class="admin-card-heading">
-                <div>
-                  <span class="admin-protocol" th:text="|Solicitação #${solicitacao.id}|">Solicitação #1</span>
-                  <h2 th:text="${solicitacao.titulo}">Categoria da solicitação</h2>
-                </div>
-                <span class="status-badge status-closed">Fechada</span>
-              </div>
+        <option value="Outros"
+                th:selected="${param.tipo != null and param.tipo[0] == 'Outros'}">
+            Outros
+        </option>
+    </select>
+</div>
 
-              <p class="admin-description" th:text="${solicitacao.descricao}">Descrição do problema.</p>
+        </div>
 
-              <div class="admin-details">
-                <p><strong>Bairro:</strong> <span th:text="${solicitacao.endereco}">Centro</span></p>
-                <p><strong>Prioridade:</strong> <span th:text="${solicitacao.prioridade}">3</span>/5</p>
-              </div>
+        <div class="filter-field">
+          <label for="prioridade">Prioridade</label>
 
-              <div class="admin-actions">
-                <form th:action="@{/adm/solicitacoes/{id}/excluir(id=${solicitacao.id})}" method="post"
-                      onsubmit="return confirm('Tem certeza de que deseja excluir esta solicitação?');">
-                  <button class="btn btn-delete" type="submit">Excluir</button>
-                </form>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
-    </section>
-  </main>
+          <select id="prioridade" name="prioridade">
+            <option value="">Todas</option>
 
-  <footer class="site-footer">
-    <div class="wrap foot-in">
-      <p class="foot-brand">UrbanApp Solutions</p>
-      <p class="foot-fine">Painel administrativo — gerenciamento de solicitações.</p>
+            <option value="1" th:selected="${param.prioridade == '1'}">1</option>
+            <option value="2" th:selected="${param.prioridade == '2'}">2</option>
+            <option value="3" th:selected="${param.prioridade == '3'}">3</option>
+            <option value="4" th:selected="${param.prioridade == '4'}">4</option>
+            <option value="5" th:selected="${param.prioridade == '5'}">5</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="dataInicio">Data inicial</label>
+
+          <input
+            type="date"
+            id="dataInicio"
+            name="dataInicio"
+            th:value="${param.dataInicio}">
+        </div>
+
+        <div class="filter-field">
+          <label for="dataFim">Data final</label>
+
+          <input
+            type="date"
+            id="dataFim"
+            name="dataFim"
+            th:value="${param.dataFim}">
+        </div>
+
+        <div class="filter-actions">
+
+          <button type="submit" class="btn btn-mar">
+            Filtrar
+          </button>
+
+          <a th:href="@{/adm}" class="btn btn-delete">
+            Limpar filtros
+          </a>
+
+        </div>
+
+      </form>
+
     </div>
-  </footer>
+  </section>
+
+  <!-- SOLICITAÇÕES -->
+  <section class="admin-content">
+    <div class="wrap admin-columns">
+
+      <!-- SOLICITAÇÕES ABERTAS -->
+      <section class="admin-column" aria-labelledby="abertas-title">
+
+        <div class="admin-column-heading">
+
+          <h2 id="abertas-title">
+
+            <span class="status-icon status-icon-open" aria-hidden="true">
+              <svg viewBox="0 0 20 20">
+                <path d="m5 10 3.2 3.2L15.5 6"/>
+              </svg>
+            </span>
+
+            Abertas
+
+          </h2>
+
+          <span
+            class="admin-column-count"
+            th:text="${#lists.size(solicitacoesAbertas)}">
+            0
+          </span>
+
+        </div>
+
+        <div class="admin-empty"
+             th:if="${#lists.isEmpty(solicitacoesAbertas)}">
+
+          <h3>Nenhuma solicitação aberta</h3>
+          <p>Novos pedidos aparecerão aqui.</p>
+
+        </div>
+
+        <div class="admin-list"
+             th:unless="${#lists.isEmpty(solicitacoesAbertas)}">
+
+          <article
+            class="admin-card"
+            th:each="solicitacao : ${solicitacoesAbertas}">
+
+            <div class="admin-card-heading">
+
+              <div>
+                <span
+                  class="admin-protocol"
+                  th:text="|Solicitação #${solicitacao.id}|">
+                  Solicitação #1
+                </span>
+
+                <h2 th:text="${solicitacao.titulo}">
+                  Categoria da solicitação
+                </h2>
+              </div>
+
+              <span class="status-badge status-open">
+                Aberta
+              </span>
+
+            </div>
+
+            <p
+              class="admin-description"
+              th:text="${solicitacao.descricao}">
+              Descrição do problema.
+            </p>
+
+            <div class="admin-details">
+
+              <p>
+                <strong>Bairro:</strong>
+                <span th:text="${solicitacao.endereco}">Centro</span>
+              </p>
+
+              <p>
+                <strong>Prioridade:</strong>
+                <span th:text="${solicitacao.prioridade}">3</span>/5
+              </p>
+
+            </div>
+
+            <div class="admin-actions">
+
+              <form
+                th:action="@{/adm/solicitacoes/{id}/fechar(id=${solicitacao.id})}"
+                method="post">
+
+                <button class="btn btn-mar" type="submit">
+                  Fechar solicitação
+                </button>
+
+              </form>
+
+              <form
+                th:action="@{/adm/solicitacoes/{id}/excluir(id=${solicitacao.id})}"
+                method="post"
+                onsubmit="return confirm('Tem certeza de que deseja excluir esta solicitação?');">
+
+                <button class="btn btn-delete" type="submit">
+                  Excluir
+                </button>
+
+              </form>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- SOLICITAÇÕES FECHADAS -->
+      <section class="admin-column" aria-labelledby="fechadas-title">
+
+        <div class="admin-column-heading">
+
+          <h2 id="fechadas-title">
+
+            <span class="status-icon status-icon-closed" aria-hidden="true">
+              <svg viewBox="0 0 20 20">
+                <path d="m6 6 8 8m0-8-8 8"/>
+              </svg>
+            </span>
+
+            Fechadas
+
+          </h2>
+
+          <span
+            class="admin-column-count"
+            th:text="${#lists.size(solicitacoesFechadas)}">
+            0
+          </span>
+
+        </div>
+
+        <div class="admin-empty"
+             th:if="${#lists.isEmpty(solicitacoesFechadas)}">
+
+          <h3>Nenhuma solicitação fechada</h3>
+          <p>Solicitações fechadas aparecerão aqui.</p>
+
+        </div>
+
+        <div class="admin-list"
+             th:unless="${#lists.isEmpty(solicitacoesFechadas)}">
+
+          <article
+            class="admin-card"
+            th:each="solicitacao : ${solicitacoesFechadas}">
+
+            <div class="admin-card-heading">
+
+              <div>
+                <span
+                  class="admin-protocol"
+                  th:text="|Solicitação #${solicitacao.id}|">
+                  Solicitação #1
+                </span>
+
+                <h2 th:text="${solicitacao.titulo}">
+                  Categoria da solicitação
+                </h2>
+              </div>
+
+              <span class="status-badge status-closed">
+                Fechada
+              </span>
+
+            </div>
+
+            <p
+              class="admin-description"
+              th:text="${solicitacao.descricao}">
+              Descrição do problema.
+            </p>
+
+            <div class="admin-details">
+
+              <p>
+                <strong>Bairro:</strong>
+                <span th:text="${solicitacao.endereco}">Centro</span>
+              </p>
+
+              <p>
+                <strong>Prioridade:</strong>
+                <span th:text="${solicitacao.prioridade}">3</span>/5
+              </p>
+
+            </div>
+
+            <div class="admin-actions">
+
+              <form
+                th:action="@{/adm/solicitacoes/{id}/excluir(id=${solicitacao.id})}"
+                method="post"
+                onsubmit="return confirm('Tem certeza de que deseja excluir esta solicitação?');">
+
+                <button class="btn btn-delete" type="submit">
+                  Excluir
+                </button>
+
+              </form>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="site-footer">
+  <div class="wrap foot-in">
+
+    <p class="foot-brand">UrbanApp Solutions</p>
+
+    <p class="foot-fine">
+      Painel administrativo — gerenciamento de solicitações.
+    </p>
+
+  </div>
+</footer>
+
 </body>
 </html>

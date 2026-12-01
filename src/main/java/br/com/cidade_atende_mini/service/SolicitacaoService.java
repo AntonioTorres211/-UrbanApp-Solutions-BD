@@ -7,6 +7,7 @@ import br.com.cidade_atende_mini.model.Usuario;
 import br.com.cidade_atende_mini.repository.SolicitacaoRepository;
 import br.com.cidade_atende_mini.repository.UsuarioRepository;
 import java.util.List;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -96,5 +97,22 @@ public class SolicitacaoService {
         }
         solicitacaoRepository.deleteById(id);
     }
+    public List<Solicitacao> filtrarSolicitacoes(
+            Integer prioridade,
+            String tipo,
+            LocalDateTime dataInicio,
+            LocalDateTime dataFim) {
+
+        if (tipo != null && tipo.isBlank()) {
+            tipo = null;
+        }
+
+        return solicitacaoRepository.filtrarSolicitacoes(
+                prioridade,
+                tipo,
+                dataInicio,
+                dataFim
+        );
+}
 
 }

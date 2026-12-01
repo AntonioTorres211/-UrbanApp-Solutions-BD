@@ -1,3 +1,4 @@
+
 .admin-hero {
     padding: clamp(2.5rem, 6vw, 4.5rem) 0;
     background: linear-gradient(180deg, var(--ceu), var(--papel));
@@ -18,6 +19,98 @@
     color: #52646f;
     font-size: 1.1rem;
 }
+
+/* =========================================
+   FILTROS - NOVO
+========================================= */
+
+.admin-filters {
+    padding: 2rem 0;
+    background: #fff;
+    border-bottom: 1px solid var(--linha);
+}
+
+.admin-filters-heading {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-filters-heading h2 {
+    font-size: 1.4rem;
+    color: var(--tinta);
+}
+
+.admin-filters-heading p {
+    color: #52646f;
+    font-size: 0.95rem;
+}
+
+.admin-filter-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+    align-items: end;
+    gap: 1rem;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.filter-field label {
+    color: var(--tinta);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--tinta);
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: #0c6e7a;
+    box-shadow: 0 0 0 3px rgba(12, 110, 122, 0.12);
+}
+
+.filter-field input::placeholder {
+    color: #8a999f;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.filter-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* =========================================
+   COLUNAS
+========================================= */
 
 .admin-columns {
     display: grid;
@@ -187,6 +280,20 @@
     color: #52646f;
 }
 
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1050px) {
+    .admin-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (max-width: 800px) {
     .admin-columns {
         grid-template-columns: 1fr;
@@ -213,6 +320,22 @@
 
     .admin-actions form,
     .admin-actions .btn {
+        width: 100%;
+    }
+
+    /* FILTROS EM TELAS PEQUENAS */
+
+    .admin-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-actions .btn {
         width: 100%;
     }
 }

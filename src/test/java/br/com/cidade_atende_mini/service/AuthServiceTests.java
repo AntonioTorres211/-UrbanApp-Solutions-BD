@@ -1,6 +1,7 @@
 package br.com.cidade_atende_mini.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -52,6 +53,17 @@ class AuthServiceTests {
         assertEquals(UsuarioRole.ADMIN, admin.getRole());
         assertTrue(passwordEncoder.matches("AdminLocal1#", admin.getSenhaHash()));
         assertEquals(1, usuarioRepository.count());
+    }
+
+    @Test
+    void redefineSenhaDoAdministradorExistentePeloBootstrap() {
+        authService.createInitialAdmin("stela@gmail.com", "SenhaAnterior1!");
+        authService.createInitialAdmin("stela@gmail.com", "NovaSenha2@");
+
+        Usuario admin = usuarioRepository.findByEmail("stela@gmail.com").orElseThrow();
+        assertEquals(UsuarioRole.ADMIN, admin.getRole());
+        assertFalse(passwordEncoder.matches("SenhaAnterior1!", admin.getSenhaHash()));
+        assertTrue(passwordEncoder.matches("NovaSenha2@", admin.getSenhaHash()));
     }
 
     @Test

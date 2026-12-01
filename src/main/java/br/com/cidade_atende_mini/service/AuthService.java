@@ -37,18 +37,21 @@ public class AuthService {
 
     public void createInitialAdmin(String email, String password) {
         String normalizedEmail = normalizeEmail(email);
+        if (!isPasswordAllowed(password)) {
+            throw new IllegalStateException(
+                    "ADMIN_PASSWORD não atende aos requisitos de senha do cadastro.");
+        }
+
         Optional<Usuario> existingUser = usuarioRepository.findByEmail(normalizedEmail);
         if (existingUser.isPresent()) {
             if (existingUser.get().getRole() == UsuarioRole.ADMIN) {
+                Usuario admin = existingUser.get();
+                admin.setSenhaHash(passwordEncoder.encode(password));
+                usuarioRepository.save(admin);
                 return;
             }
             throw new IllegalStateException(
                     "O e-mail configurado para o administrador já pertence a uma conta comum.");
-        }
-
-        if (!isPasswordAllowed(password)) {
-            throw new IllegalStateException(
-                    "ADMIN_PASSWORD não atende aos requisitos de senha do cadastro.");
         }
 
         createAccount("SuperUser", normalizedEmail, password, UsuarioRole.ADMIN);
